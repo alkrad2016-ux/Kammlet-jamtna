@@ -27,3 +27,7 @@
 .r11-provider-row>.provider-image .placeholder{display:grid;place-items:center;min-height:112px}
 .r11-provider-row>:not(.provider-image){grid-column:2;min-width:0;margin:0;overflow-wrap:anywhere}
 .r11-provider-row>.view-label,.r11-provider-row>.gold-btn{background:#d4af37;color:#14213d;border-radius:8px;padding:8px;text-align:center;font-weight:700}
+
+/* Wide approved cover scenes stay visible on narrow cards. */
+#category-grid .category-card[data-category-asset="decor"] .category-photo,#category-grid .category-card[data-category-asset="hospitality"] .category-photo{height:72%;object-fit:contain;object-position:center top}
+#category-grid .category-card[data-category-asset="decor"]:after,#category-grid .category-card[data-category-asset="hospitality"]:after{background:linear-gradient(transparent 38%,rgba(20,33,61,.96) 82%)}

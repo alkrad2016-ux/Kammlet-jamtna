@@ -215,16 +215,16 @@ const categoryDesign={
  3:{icon:'🎤',subtitle:'أجواء وفرح'},
  4:{icon:'🍽️',subtitle:'ضيافة بتليق بضيوفك'},
  5:{icon:'📷',subtitle:'صور وذكريات مناسبتك'},
- 6:{icon:'🌸',subtitle:'ديكور وورد يزيّن مناسبتك'}
+ 6:{icon:'✨',subtitle:'زينة وإضاءة مناسبتك'}
 };
 
 const fallbackCategories=[
  {id:1,name:'أفراح وأعراس'},
  {id:2,name:'صالات ومزارع'},
  {id:3,name:'مطربين وفرق'},
- {id:4,name:'الطعام وضيافة'},
+ {id:4,name:'الطعام والضيافة والحلويات'},
  {id:5,name:'تصوير ومصورون'},
- {id:6,name:'ديكور وورد'}
+ {id:6,name:'زينة وتجهيزات'}
 ];
 
 let categories=[],services=[],providers=[],promotions=[],cart=[],governorates=[];
@@ -308,7 +308,7 @@ async function getMedia(table,foreign,id){
 }
 
 function design(id){
- return categoryDesign[Number(id)]||{icon:'🎉',subtitle:'اكتشف الخدمات المتاحة'};
+ const name=categories.find(c=>Number(c.id)===Number(id))?.name;return categoryDesign[Number(id)]||({'تجهيز العرائس والتجميل':{icon:'💄',subtitle:'إطلالة يوم الفرح'},'سيارات وباصات للأفراح':{icon:'🚘',subtitle:'تنقّل مناسبتك'}}[name])||{icon:'🎉',subtitle:'اكتشف الخدمات المتاحة'};
 }
 
 function categoryName(id){
@@ -452,7 +452,7 @@ async function loadHome(){
   const d=design(c.id),b=document.createElement('button');
   b.className='category-card';
   b.innerHTML=`<span class="ico">${d.icon}</span><strong></strong><small></small>`;
-  const approvedAssets={1:'weddings',2:'venues',3:'music',4:'hospitality',5:'photography',6:'decor'};const asset=approvedAssets[c.id]||({'تجهيز العرائس والتجميل':'bridal','سيارات وباصات للأفراح':'transport'}[c.name]);const categoryImage=c.image_url||(asset?'assets/r11/'+asset+'.webp':'');
+  const approvedAssets={1:'weddings',2:'venues',3:'music',4:'hospitality',5:'photography',6:'decor'};const asset=approvedAssets[c.id]||({'تجهيز العرائس والتجميل':'bridal','سيارات وباصات للأفراح':'transport'}[c.name]);const categoryImage=c.image_url||(asset?'assets/r11/'+asset+'.webp':'');if(asset&&!c.image_url)b.dataset.categoryAsset=asset;
   if(categoryImage){try{const u=new URL(categoryImage,location.href);if(u.protocol==='https:'&& !u.username && !u.password){const img=document.createElement('img');img.className='category-photo';img.alt='';img.loading='lazy';img.src=u.href;img.onerror=()=>img.remove();b.prepend(img);}}catch(e){console.warn('category image',e);}}
   b.querySelector('strong').textContent=c.name;
   b.querySelector('small').textContent=d.subtitle;
@@ -476,6 +476,16 @@ function renderJoinCategories(){
  });
 }
 
+function catalogServiceImage(categoryId,name){
+ const n=String(name||'');
+ if(Number(categoryId)===4){
+  if(/مهلبية|محلاية|محلّاية|منسف|مناسف|بوفيه|لحوم|لحم|وجبات/.test(n))return 'assets/r11/hospitality.webp';
+  if(/حلويات|شوكولا|بقلاوة|معمول/.test(n))return 'assets/r11/sweets.webp';
+  return 'assets/r11/hospitality.webp';
+ }
+ if(Number(categoryId)===6&&/إضاءة|اضاءة|أضوية|اضوية|ألعاب نارية|العاب نارية|زينة/.test(n))return 'assets/r11/decor.webp';
+ return null;
+}
 async function openCategory(c){
  currentCategory=c;
  $('services-heading').textContent=`${design(c.id).icon} ${c.name}`;
@@ -501,8 +511,8 @@ async function openCategory(c){
    const setServiceImage=(src,fallback)=>{const im=document.createElement('img');im.alt=s.name;im.loading='lazy';im.onerror=fallback;im.src=src;icon.replaceChildren(im);};
    const existingMedia=async()=>{try{const sm=await getMedia('service_media','service_id',s.id);const sc=sm.find(m=>m.is_cover&&m.media_type==='image')||sm.find(m=>m.media_type==='image');if(sc)setServiceImage(sc.url,()=>{defaultServiceImage()});else defaultServiceImage();}catch(e){defaultServiceImage();}};
    let publicImage=null;try{if(s.image_url){const u=new URL(s.image_url,location.href);if(u.protocol==='https:'&&u.origin===location.origin&&!u.username&&!u.password)publicImage=u.href;}}catch{}
-   const sweetsFallback=Number(c.id)===4&&/حلويات|شوكولا|شوكولاتة|بقلاوة|مهلبية|محلاية/.test(s.name||'')?'assets/r11/sweets.webp':null;
-   const defaultServiceImage=()=>{if(sweetsFallback)setServiceImage(sweetsFallback,()=>{icon.textContent=design(c.id).icon});else icon.textContent=design(c.id).icon;};
+   const fallbackImage=catalogServiceImage(c.id,s.name);
+   const defaultServiceImage=()=>{if(fallbackImage)setServiceImage(fallbackImage,()=>{icon.textContent=design(c.id).icon});else icon.textContent=design(c.id).icon;};
    if(publicImage)setServiceImage(publicImage,existingMedia);else await existingMedia();
    b.onclick=()=>openService(s);
    list.append(b);
