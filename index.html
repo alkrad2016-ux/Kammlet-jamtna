@@ -127,7 +127,7 @@ function hostedReviewMediaUrl(path){
 </head>
 <body>
 <header>
-<h1>كملت جمعتنا 🎉</h1>
+<h1 class="r11-brand"><svg viewBox="0 0 64 48" width="48" height="38" aria-hidden="true" fill="none" stroke="#d4af37" stroke-width="3.5"><ellipse cx="24" cy="29" rx="16" ry="15" transform="rotate(-25 24 29)"/><ellipse cx="40" cy="29" rx="16" ry="15" transform="rotate(25 40 29)"/><path fill="#f7f5f0" stroke="none" d="M32 15C17 6 28-3 32 5C36-3 47 6 32 15Z"/></svg><span>كملت جمعتنا</span></h1>
 <p>كل مناسباتك بمكان واحد</p>
 <div class="header-actions">
 <a class="header-btn" href="provider.html" style="text-decoration:none;display:inline-block">دخول مقدم الخدمة</a>
@@ -137,12 +137,12 @@ function hostedReviewMediaUrl(path){
 </header>
 <main>
 <section class="page active" id="home-page">
-<div class="intro"><h2>خلّي مناسبتك علينا</h2><p>اختار القسم، واستكشف الخدمات ومقدميها، واختر الخدمات المناسبة لحجزك.</p></div>
+<div class="intro"><h2>نحوّل مناسبتك إلى ذكرى لا تُنسى</h2><p>اختار القسم، واستكشف الخدمات ومقدميها، واختر الخدمات المناسبة لحجزك.</p></div>
 
 <section class="panel" aria-labelledby="catalog-search-heading">
 <h2 id="catalog-search-heading" style="margin:0 0 10px;font-size:20px">دور على خدمة لمناسبتك</h2>
 <form id="catalog-search-form" class="form-grid" role="search">
-<div><label for="catalog-query">الخدمة أو اسم مقدم الخدمة أو الباقة</label><input id="catalog-query" type="search" maxlength="100" placeholder="مثلاً: مطرب، حلويات، ديكور" autocomplete="off"></div>
+<div><label for="catalog-query">الخدمة أو اسم مقدم الخدمة أو الباقة</label><input id="catalog-query" type="search" maxlength="100" placeholder="ابحث عن خدمة أو مقدم خدمة…" autocomplete="off"></div>
 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
 <div><label for="catalog-region">المحافظة</label><select id="catalog-region"><option value="">كل المحافظات المتاحة</option></select></div>
 <div><label for="catalog-city">المدينة أو البلدة</label><select id="catalog-city" disabled><option value="">كل المدن والبلدات</option></select></div>
@@ -556,7 +556,7 @@ async function openService(s){
   for(const p of providers){
    const card=document.createElement('article');
    card.className='provider-card r11-provider-row';
-   card.innerHTML=`<div class="provider-image"><div class="placeholder">📷</div></div><strong></strong><div class="meta address"></div><p class="muted description"></p><div class="view-label">عرض الأصناف والصور والتفاصيل ←</div>`;
+   card.innerHTML=`<div class="provider-image"><div class="placeholder">📷</div></div><strong></strong><div class="meta address"></div><p class="muted description"></p><div class="view-label">التفاصيل والحجز</div>`;
    card.querySelector('strong').textContent=p.name;
    card.querySelector('.address').textContent='📍 '+(p.address||'المكان غير محدد');
    card.querySelector('.description').textContent=p.description||'';
