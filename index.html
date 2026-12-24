@@ -512,7 +512,7 @@ async function openCategory(c){
   }
   for(const s of services){
    const b=document.createElement('button');
-   b.className='service-row';
+   b.className='service-row r11-service-photo-card';
    b.innerHTML=`<span class="ico">${design(c.id).icon}</span><span class="grow"><strong></strong><div class="muted"></div></span><span>‹</span>`;
    b.querySelector('strong').textContent=s.name;
    b.querySelector('.muted').textContent=s.description||'اضغط لمشاهدة مقدمي الخدمة';
@@ -520,7 +520,7 @@ async function openCategory(c){
    const setServiceImage=(src,fallback)=>{const im=document.createElement('img');im.alt=s.name;im.loading='lazy';im.onerror=fallback;im.src=src;icon.replaceChildren(im);};
    const existingMedia=async()=>{try{const sm=await getMedia('service_media','service_id',s.id);const sc=sm.find(m=>m.is_cover&&m.media_type==='image')||sm.find(m=>m.media_type==='image');if(sc)setServiceImage(sc.url,()=>{defaultServiceImage()});else defaultServiceImage();}catch(e){defaultServiceImage();}};
    let publicImage=null;try{if(s.image_url){const u=new URL(s.image_url,location.href);if(u.protocol==='https:'&&u.origin===location.origin&&!u.username&&!u.password)publicImage=u.href;}}catch{}
-   const fallbackImage=catalogServiceImage(c.id,s.name);
+   const fallbackImage=catalogServiceImage(c.id,s.name)||('assets/r11/'+({1:'weddings',2:'venues',3:'music',4:'hospitality',5:'photography',6:'decor',7:'bridal',8:'transport'}[Number(c.id)]||'weddings')+'.webp');
    const defaultServiceImage=()=>{if(fallbackImage)setServiceImage(fallbackImage,()=>{icon.textContent=design(c.id).icon});else icon.textContent=design(c.id).icon;};
    if(publicImage)setServiceImage(publicImage,existingMedia);else await existingMedia();
    b.onclick=()=>openService(s);
