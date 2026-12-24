@@ -31,3 +31,39 @@
 /* Wide approved cover scenes stay visible on narrow cards. */
 #category-grid .category-card[data-category-asset="decor"] .category-photo,#category-grid .category-card[data-category-asset="hospitality"] .category-photo{height:72%;object-fit:contain;object-position:center top}
 #category-grid .category-card[data-category-asset="decor"]:after,#category-grid .category-card[data-category-asset="hospitality"]:after{background:linear-gradient(transparent 38%,rgba(20,33,61,.96) 82%)}
+
+
+/* R11.1 compact home layout, approved visual reference. */
+#home-page .intro{height:clamp(90px,27vw,170px);margin:0 0 8px;padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;background:linear-gradient(90deg,#14213de8,transparent),url('../assets/r11/weddings.webp') center/cover;border-radius:14px;color:white}
+#home-page .intro h2{font-size:clamp(18px,5vw,28px);color:white;margin:0;max-width:55%}
+#home-page .intro p{display:none}
+#home-page section[aria-labelledby="catalog-search-heading"]{padding:8px;margin:8px 0;border-radius:16px;background:#14213d}
+#catalog-search-heading{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#catalog-search-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px}
+#catalog-search-form>div:first-child{grid-column:1/-1}
+#catalog-search-form label{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#catalog-search-form input,#catalog-search-form select{min-width:0;width:100%;font-size:12px;padding:7px;min-height:36px}
+#catalog-search-form button{font-size:12px;padding:7px;min-height:36px}
+#catalog-search-status{color:#fff;font-size:12px;margin:4px 0}
+#catalog-search-status:not(:empty){margin-bottom:0}
+#home-page .r11-ads:has(#r11-ad-track[hidden]){display:none}
+#home-page .r11-ads{padding:6px;margin:8px 0}
+#home-page .r11-ads h2{font-size:15px;margin:4px}
+#home-page .r11-ad-card img{aspect-ratio:3/1}
+#home-page .heading{font-size:17px;margin:8px 0}
+#category-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#category-grid .category-card{min-height:0;height:auto;aspect-ratio:1/1.08;padding:0;border-radius:12px;justify-content:flex-end;text-align:center}
+#category-grid .category-card .category-photo,#category-grid .category-card[data-category-asset] .category-photo{height:66%;object-fit:cover;object-position:center}
+#category-grid .category-card:after{display:none}
+#category-grid .category-card .ico,#category-grid .category-card small{display:none}
+#category-grid .category-card strong{display:grid;place-items:center;background:#14213d;color:white;min-height:36%;padding:4px;font-size:clamp(11px,3.2vw,16px);line-height:1.25;border-radius:10px 10px 0 0}
+#home-page>#category-grid+.panel{padding:8px;margin:8px 0}
+#home-page>#category-grid+.panel h3,#home-page>#category-grid+.panel p{display:none}
+#home-page>#category-grid+.panel button{padding:8px;min-height:36px}
+header{padding-top: max(10px,env(safe-area-inset-top));padding-bottom:10px}
+header h1{font-size:clamp(20px,5.5vw,30px);margin:4px 0}
+header p{margin:4px 0}
+header .header-actions{gap:5px;margin:6px 0}
+header .header-btn{font-size:12px;padding:7px 9px}
+body{padding-bottom:env(safe-area-inset-bottom)}
+@media(min-width:760px){#category-grid{grid-template-columns:repeat(4,minmax(0,1fr))}#category-grid .category-card{aspect-ratio:1.3}}
