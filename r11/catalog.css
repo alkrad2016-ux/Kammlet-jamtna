@@ -171,3 +171,18 @@ main{padding:5px 6px 12px}
 #home-page .intro h2{font-size:clamp(16px,4.3vw,23px);max-width:72%}
 }
 @media(min-width:760px){#services-list{grid-template-columns:repeat(auto-fill,minmax(145px,1fr))}}
+
+#provider-detail-page>.heading{font-size:17px;margin:6px 0}
+#provider-detail>.panel{padding:9px;margin:5px 0;border-radius:12px}
+#provider-detail .detail-title{font-size:17px;margin:0 0 4px}
+#provider-detail>.panel>p{font-size:13px;margin:4px 0}
+#provider-detail>.panel>h3{font-size:15px;margin:8px 0!important}
+#provider-detail>.panel>.media-grid{grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:5px;margin:5px 0}
+#provider-detail>.panel>.media-grid>img:only-child,#provider-detail>.panel>.media-grid>video:only-child{width:100%;height:clamp(120px,23vh,220px);aspect-ratio:auto;object-fit:contain;background:#f7f5f0}
+#provider-detail .product-list{gap:6px;margin-top:5px}
+#provider-detail .product-card{grid-template-columns:85px minmax(0,1fr);gap:7px;padding:7px;border-radius:10px}
+#provider-detail .product-card h4{font-size:14px;line-height:1.35}
+#provider-detail .product-card p{font-size:12px;margin:2px 0}
+#provider-detail .product-card summary{font-size:12px}
+#provider-detail .product-card .gold-btn{font-size:13px;padding:8px 12px;min-height:40px}
+#catalog-search-form select{text-overflow:ellipsis}
