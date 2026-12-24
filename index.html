@@ -131,7 +131,7 @@ function hostedReviewMediaUrl(path){
 <p>كل مناسباتك بمكان واحد</p>
 <div class="header-actions">
 <a class="header-btn" href="provider.html" style="text-decoration:none;display:inline-block">دخول مقدم الخدمة</a>
-<button class="header-btn" type="button" onclick="openJoin()">انضم كمقدم خدمة</button>
+
 <button class="header-btn primary" type="button" onclick="openCart()">حجوزاتي <span id="header-count">0</span></button>
 </div>
 </header>
@@ -161,7 +161,7 @@ function hostedReviewMediaUrl(path){
 </section>
 <h2 class="heading">أقسامنا</h2>
 <div class="service-grid" id="category-grid"><div class="empty">عم نحمّل الأقسام…</div></div>
-<div class="panel"><h3>هل تقدم خدمات للمناسبات؟</h3><p class="muted">انضم إلى شبكة مقدمي الخدمات في كملت جمعتنا. نراجع طلبك ونتواصل معك لتحديد موعد مقابلة.</p><button class="primary-btn" onclick="openJoin()">قدّم طلب انضمام</button></div>
+
 </section>
 <section class="page" id="services-page"><h2 class="heading" id="services-heading">الخدمات</h2><div class="list" id="services-list"></div></section>
 <section class="page" id="providers-page"><h2 class="heading" id="providers-heading">مقدمو الخدمة</h2><div class="panel"><label for="provider-region-filter">ابحث حسب المحافظة</label><select id="provider-region-filter"><option value="">كل المحافظات المتاحة</option></select></div><div class="list" id="providers-list"></div></section>
@@ -195,7 +195,7 @@ function hostedReviewMediaUrl(path){
 </div>
 </section>
 </main>
-<footer>كملت جمعتنا — كل مناسباتك بمكان واحد<br><button onclick="openJoin()">فرصة لمقدمي الخدمات: انضم إلينا</button></footer>
+<footer>كملت جمعتنا — كل مناسباتك بمكان واحد</footer><nav class="r11-bottom-nav" aria-label="التنقل الرئيسي"><button type="button" onclick="showPage('home-page')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-7H9v7H3z"/></svg><span>الرئيسية</span></button><button type="button" onclick="showPage('home-page');document.getElementById('category-grid').scrollIntoView({block:'center'})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span>الأقسام</span></button><button type="button" onclick="showPage('home-page');document.getElementById('catalog-query').focus()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-6-6M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0"/></svg><span>البحث</span></button><button type="button" onclick="openJoin()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-3a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v3M9 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8M19 8v8M15 12h8"/></svg><span>انضم إلينا</span></button></nav>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js"></script>
 <script>
 
