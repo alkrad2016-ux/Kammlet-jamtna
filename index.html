@@ -621,6 +621,19 @@ async function openProvider(p,providerMedia){
   address.textContent='📍 '+(p.address||'المكان غير محدد');
   box.append(address);
 
+  // Only the dedicated public-contact RPC may disclose an opted-in number.
+  try{
+   const {data:contact,error:contactError}=await db.rpc('r11_public_provider_contact',{p_provider_id:p.id});
+   const number=typeof contact==='string'?contact.trim():'';
+   if(!contactError && /^\+[1-9][0-9]{7,14}$/.test(number)){
+    const actions=document.createElement('div');actions.style.cssText='display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0';
+    const phone=document.createElement('span');phone.dir='ltr';phone.textContent=number;
+    const call=document.createElement('a');call.className='gold-btn';call.href='tel:'+number;call.textContent='اتصال مباشر';
+    const wa=document.createElement('a');wa.className='gold-btn';wa.href='https://wa.me/'+number.slice(1);wa.target='_blank';wa.rel='noopener noreferrer';wa.textContent='واتساب';
+    actions.append(phone,call,wa);box.append(actions);
+   }
+  }catch(_){ /* No public contact until the approved migration is available. */ }
+
   if(p.description){
    const d=document.createElement('p');
    d.className='muted';
