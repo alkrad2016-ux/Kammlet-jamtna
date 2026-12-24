@@ -91,3 +91,10 @@ body>nav[aria-label]{padding:6px!important;font-size:11px!important}
 .r11-provider-row>.provider-image .provider-cover{margin:0;aspect-ratio:1;max-height:150px}
 .r11-provider-row>.view-label,.r11-provider-row>.gold-btn{justify-self:start;padding:6px 12px}
 @media(min-width:760px){#category-grid .category-card{flex-basis:calc((100% - 18px)/4)}}
+
+
+#category-grid .category-card strong:before,#category-grid .category-card strong:after{display:none}
+#category-grid .category-card .r11-category-symbol{position:absolute;bottom:calc(36% - 12px);left:calc(50% - 13px);width:26px;height:26px;display:grid;place-items:center;border:1px solid #d4af37;border-radius:50%;background:#14213d;color:#d4af37;z-index:2}
+#category-grid .r11-category-symbol svg{width:17px;height:17px}
+#category-grid .category-card strong{height:36%;min-height:36%;padding:12px 3px 3px}
+#category-grid .category-card:focus-visible{outline-offset:1px}
