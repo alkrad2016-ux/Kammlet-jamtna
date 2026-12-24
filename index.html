@@ -452,7 +452,8 @@ async function loadHome(){
   const d=design(c.id),b=document.createElement('button');
   b.className='category-card';
   b.innerHTML=`<span class="ico">${d.icon}</span><strong></strong><small></small>`;
-  if(c.image_url){try{const u=new URL(c.image_url,location.href);if(u.protocol==='https:'&& !u.username && !u.password){const img=document.createElement('img');img.className='category-photo';img.alt='';img.loading='lazy';img.src=u.href;img.onerror=()=>img.remove();b.prepend(img);}}catch(e){console.warn('category image',e);}}
+  const approvedAssets={1:'weddings',2:'venues',3:'music',4:'hospitality',5:'photography',6:'decor'};const asset=approvedAssets[c.id]||({'تجهيز العرائس والتجميل':'bridal','سيارات وباصات للأفراح':'transport'}[c.name]);const categoryImage=c.image_url||(asset?'assets/r11/'+asset+'.webp':'');
+  if(categoryImage){try{const u=new URL(categoryImage,location.href);if(u.protocol==='https:'&& !u.username && !u.password){const img=document.createElement('img');img.className='category-photo';img.alt='';img.loading='lazy';img.src=u.href;img.onerror=()=>img.remove();b.prepend(img);}}catch(e){console.warn('category image',e);}}
   b.querySelector('strong').textContent=c.name;
   b.querySelector('small').textContent=d.subtitle;
   b.onclick=()=>openCategory(c);
