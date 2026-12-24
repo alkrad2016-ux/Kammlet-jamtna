@@ -20,3 +20,10 @@
 @media(max-width:340px){#category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #category-grid .category-card strong{overflow-wrap:anywhere}
 #category-grid .category-card .ico{color:#d4af37;font-size:24px}
+
+.r11-provider-row{display:grid;direction:rtl;grid-template-columns:minmax(82px,32%) minmax(0,1fr);gap:6px 12px;align-items:start;text-align:right;border:1px solid #e5dac2;border-radius:14px;background:#fff;color:#14213d}
+.r11-provider-row>.provider-image{grid-column:1;grid-row:1/span 6;align-self:stretch;min-height:112px;overflow:hidden;border-radius:10px;background:#f7f5f0}
+.r11-provider-row>.provider-image .provider-cover{display:block;width:100%;height:100%;min-height:112px;max-height:200px;object-fit:cover}
+.r11-provider-row>.provider-image .placeholder{display:grid;place-items:center;min-height:112px}
+.r11-provider-row>:not(.provider-image){grid-column:2;min-width:0;margin:0;overflow-wrap:anywhere}
+.r11-provider-row>.view-label,.r11-provider-row>.gold-btn{background:#d4af37;color:#14213d;border-radius:8px;padding:8px;text-align:center;font-weight:700}
