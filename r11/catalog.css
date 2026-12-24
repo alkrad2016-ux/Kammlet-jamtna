@@ -67,3 +67,27 @@ header .header-actions{gap:5px;margin:6px 0}
 header .header-btn{font-size:12px;padding:7px 9px}
 body{padding-bottom:env(safe-area-inset-bottom)}
 @media(min-width:760px){#category-grid{grid-template-columns:repeat(4,minmax(0,1fr))}#category-grid .category-card{aspect-ratio:1.3}}
+
+
+/* R11.1 reference alignment: compact brand, gold line icons, centered final row. */
+header .r11-brand{display:flex;align-items:center;justify-content:center;gap:8px;flex-direction:row-reverse;color:#fff}
+header .r11-brand svg{flex:none}
+header .r11-brand span{border-bottom:2px solid #d4af37;padding-bottom:2px}
+main{padding:8px 8px 16px}
+#category-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+#category-grid .category-card{flex:0 0 calc((100% - 12px)/3);position:relative}
+#category-grid .category-card strong{position:relative;padding-top:12px;width:100%;border-top:1px solid #d4af37}
+#category-grid .category-card strong:before{content:"";position:absolute;top:-12px;left:calc(50% - 12px);width:24px;height:24px;border:1px solid #d4af37;border-radius:50%;background:#14213d}
+#category-grid .category-card strong:before{background-image:none}
+#category-grid .category-card strong:after{content:"";position:absolute;top:-5px;left:calc(50% - 4px);width:8px;height:8px;border:1.5px solid #d4af37;transform:rotate(45deg)}
+#catalog-search-form>div:nth-child(2){gap:4px!important}
+#catalog-search-form>div:nth-child(3){gap:4px!important;flex-wrap:nowrap!important}
+#catalog-search-status{font-size:11px}
+#home-page>#category-grid+.panel{box-shadow:none;border:0;background:transparent}
+#home-page>#category-grid+.panel button{margin:0}
+footer{padding:6px;font-size:11px}
+body>nav[aria-label]{padding:6px!important;font-size:11px!important}
+.r11-provider-row{padding:9px;gap:4px 9px}
+.r11-provider-row>.provider-image .provider-cover{margin:0;aspect-ratio:1;max-height:150px}
+.r11-provider-row>.view-label,.r11-provider-row>.gold-btn{justify-self:start;padding:6px 12px}
+@media(min-width:760px){#category-grid .category-card{flex-basis:calc((100% - 18px)/4)}}
