@@ -107,3 +107,8 @@ body>nav[aria-label]{padding:6px!important;font-size:11px!important}
 #services-list .r11-service-photo-card .muted{color:#f0df9c;font-size:11px}
 #services-list .r11-service-photo-card>span:last-child{display:none}
 @media(min-width:760px){#services-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.r11-inner-hero{display:flex;align-items:center;min-height:100px;margin:0 0 10px;padding:16px;background-color:#14213d;background-size:cover;background-position:center;border-radius:14px;border:1px solid #d4af37;color:white;font-size:clamp(19px,5vw,28px);text-shadow:0 1px 4px #14213d}
+#providers-page>.heading{background:#14213d;color:white;padding:12px;border-radius:12px;border-bottom:2px solid #d4af37;margin:0 0 8px}
+#providers-page>.panel{padding:8px;margin:0 0 8px}
+#providers-page>.panel select{padding:7px}
