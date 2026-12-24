@@ -120,7 +120,31 @@ async function loadMarketReferenceData(){
 }
 async function checkAdmin(){const {data,error}=await db.auth.getSession();if(error)throw error;if(!data.session){$('login').classList.remove('hidden');$('app').classList.add('hidden');return false}const {data:u,error:ue}=await db.auth.getUser();if(ue)throw ue;currentUser=u.user;if(currentUser.app_metadata?.role!=='admin'){await db.auth.signOut();throw new Error('هذا الحساب لا يملك صلاحية الإدارة.')} $('login').classList.add('hidden');$('app').classList.remove('hidden');$('admin-account').textContent=(currentUser.email||'')+' — مدير';await loadMarketReferenceData();await refreshAll();return true}
 $('login-button').onclick=async()=>{const email=$('login-email').value.trim(),password=$('login-password').value;if(!email||!password){$('login-error').textContent='أدخل البريد وكلمة المرور.';$('login-error').classList.remove('hidden');return}$('login-button').disabled=true;try{const {error}=await db.auth.signInWithPassword({email,password});if(error)throw error;await checkAdmin()}catch(e){$('login-error').textContent=e.message;$('login-error').classList.remove('hidden')}finally{$('login-button').disabled=false}};$('logout').onclick=async()=>{await db.auth.signOut();location.reload()};
-async function loadCategories(){const {data,error}=await db.from('categories').select('*').order('id');if(error)throw error;categories=data||[];$('service-category').innerHTML='';categories.forEach(c=>$('service-category').add(new Option(c.name,c.id)));$('categories-list').innerHTML='';categories.forEach(c=>{const d=document.createElement('div');d.className='item';d.innerHTML=`<div class="row"><strong>${esc(c.name)}</strong><span class="muted">#${c.id}</span></div><button class="light">تعديل الاسم</button>`;d.querySelector('button').onclick=async()=>{const n=prompt('اسم القسم',c.name);if(!n?.trim())return;const {error}=await db.from('categories').update({name:n.trim()}).eq('id',c.id);if(error)throw error;await loadCategories();toast('تم تعديل القسم')};$('categories-list').append(d)});renderServiceChecks()}
+async function loadCategories(){
+ const {data,error}=await db.from('categories').select('*').order('id');if(error)throw error;
+ categories=data||[];$('service-category').innerHTML='';
+ categories.forEach(c=>$('service-category').add(new Option(c.name,c.id)));
+ $('categories-list').replaceChildren();
+ categories.forEach(c=>{
+  const d=document.createElement('div');d.className='item';
+  const title=document.createElement('strong');title.textContent=c.name+' — #'+c.id;
+  const status=document.createElement('p');status.textContent=c.is_available===false?'مخفي':'ظاهر';
+  const edit=document.createElement('button');edit.className='light';edit.textContent='تعديل الاسم والصورة';
+  edit.onclick=()=>withError('categories',async()=>{
+   const name=prompt('اسم القسم',c.name);if(name===null||!name.trim())return;
+   const image=prompt('رابط صورة القسم العامة (اتركه فارغاً لإزالة الصورة)',c.image_url||'');if(image===null)return;
+   if(image.trim()){let u;try{u=new URL(image.trim(),location.href)}catch{throw new Error('رابط الصورة غير صالح')}if(u.protocol!=='https:'||u.username||u.password)throw new Error('استخدم رابط HTTPS صالحاً');}
+   const {data,error}=await db.from('categories').update({name:name.trim(),image_url:image.trim()||null}).eq('id',c.id).select('id');if(error)throw error;if(data?.length!==1)throw new Error('لم يتم حفظ القسم');
+   await loadCategories();toast('تم تعديل القسم');
+  });
+  const toggle=document.createElement('button');toggle.className=c.is_available===false?'green':'red';toggle.textContent=c.is_available===false?'إظهار':'إخفاء';
+  toggle.onclick=()=>withError('categories',async()=>{
+   const {data,error}=await db.from('categories').update({is_available:c.is_available===false}).eq('id',c.id).select('id');if(error)throw error;if(data?.length!==1)throw new Error('لم يتم تحديث القسم');
+   await loadCategories();toast('تم تحديث ظهور القسم');
+  });
+  d.append(title,status,edit,toggle);$('categories-list').append(d);
+ });renderServiceChecks();
+}
 $('add-category').onclick=async()=>{const name=$('category-name').value.trim();if(!name)return toast('اكتب اسم القسم','error');await withError('categories',async()=>{const {error}=await db.from('categories').insert({name});if(error)throw error;$('category-name').value='';await loadCategories();toast('تمت إضافة القسم')})};
 async function loadServices(){const {data,error}=await db.from('services').select('*').order('id');if(error)throw error;services=data||[];$('services-list').innerHTML='';services.forEach(s=>{const d=document.createElement('div');d.className='item';d.innerHTML=`<div class="row"><strong>${esc(s.name)}</strong>${badge(s.approval_status)}<span class="badge ${s.is_available?'ok':'bad'}">${s.is_available?'ظاهرة':'مخفية'}</span></div><p>القسم: ${esc(categories.find(c=>c.id===s.category_id)?.name||'')}</p><p>${esc(s.description||'لا يوجد وصف')}</p><div class="actions"><button class="light edit">تعديل</button><button class="${s.is_available?'red':'green'} toggle">${s.is_available?'إخفاء':'إظهار'}</button></div>`;d.querySelector('.edit').onclick=async()=>{const name=prompt('اسم الخدمة',s.name);if(name===null)return;const description=prompt('الوصف',s.description||'');if(description===null)return;const {error}=await db.from('services').update({name:name.trim(),description:description.trim()}).eq('id',s.id);if(error)throw error;await loadServices();toast('تم تعديل الخدمة')};d.querySelector('.toggle').onclick=async()=>{await withError('services',async()=>{const {error}=await db.rpc('admin_set_service_availability',{p_service_id:String(s.id),p_is_available:!s.is_available});if(error)throw error;await loadServices();toast('تم تحديث ظهور الخدمة')})};$('services-list').append(d)});fillOfferingServiceOptions();renderServiceChecks()}
 const ALLOWED_MEDIA_TYPES=new Set(['image/jpeg','image/png','image/webp','image/heic','image/heif','video/mp4','video/quicktime','video/webm','video/x-m4v','video/3gpp']);
