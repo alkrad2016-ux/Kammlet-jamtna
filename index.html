@@ -167,7 +167,7 @@ function hostedReviewMediaUrl(path){
 <section class="page" id="providers-page"><h2 class="heading" id="providers-heading">مقدمو الخدمة</h2><div class="panel"><label for="provider-region-filter">ابحث حسب المحافظة</label><select id="provider-region-filter"><option value="">كل المحافظات المتاحة</option></select></div><div class="list" id="providers-list"></div></section>
 <section class="page" id="provider-detail-page"><h2 class="heading">ملف مقدم الخدمة</h2><div id="provider-detail"></div></section>
 <section class="page" id="cart-page">
-<h2 class="heading">سلة حجوزاتي</h2>
+<h2 class="heading">حجوزاتي</h2>
 <div class="panel"><h3>اختياراتك <span class="muted" id="cart-count"></span></h3><div id="cart-list"></div><p class="note">يمكنك اختيار عدة أصناف وخدمات، حتى من مقدم الخدمة نفسه.</p></div>
 <div class="panel"><h3>بيانات طلب الحجز</h3><p class="note">إرسال الطلب لا يعني تثبيت الحجز النهائي. الإدارة ستتواصل معك لتأكيد التوفر والتفاصيل.</p>
 <form id="booking-form"><div class="form-grid">
@@ -326,7 +326,7 @@ function money(value,currency='SYP'){
  if(value===null||value===undefined||String(value).trim()==='')return 'السعر عند التواصل';
  const n=Number(value);
  if(!Number.isFinite(n))return 'السعر عند التواصل';
- return `${new Intl.NumberFormat('ar').format(n)} ${currency}`;
+ return `${new Intl.NumberFormat('ar').format(n)} ${currency==='SYP'?'ل.س':currency}`;
 }
 
 function bestPromotion({categoryId,serviceId,providerId,offeringId,price,currency}){
@@ -737,7 +737,7 @@ async function openProvider(p,providerMedia){
 
     const add=document.createElement('button');
     add.className='gold-btn';
-    add.textContent='أضف للسلة';
+    add.textContent='أضف للحجز';
     add.style.marginTop='7px';
     add.onclick=()=>addWithFeedback(add,()=>addOfferingToCart(p,o,promo));
     body.append(add);
@@ -770,7 +770,7 @@ async function openProvider(p,providerMedia){
 
 
 let cartNoticeTimer;
-function showCartNotice(message='تمت الإضافة للسلة ✓'){
+function showCartNotice(message='تمت الإضافة للحجز ✓'){
  let notice=document.getElementById('cart-notice');
  if(!notice){
   notice=document.createElement('div');notice.id='cart-notice';
@@ -786,7 +786,7 @@ function addWithFeedback(button,add){
  if(button.disabled)return;
  const label=button.textContent;
  button.disabled=true;
- try{const added=add();button.textContent=added===false?'موجود بالسلة ✓':'تمت الإضافة ✓';}
+ try{const added=add();button.textContent=added===false?'موجود ضمن حجوزاتك ✓':'تمت الإضافة ✓';}
  finally{setTimeout(()=>{button.disabled=false;button.textContent=label;},1500);}
 }
 
@@ -795,7 +795,7 @@ function addOfferingToCart(p,o,promo){
  const found=cart.find(x=>x.key===key);
 
  if(found){
-  showCartNotice('هذا الصنف موجود بالسلة ✓ — عدّل الكمية من داخل السلة');
+  showCartNotice('هذا الصنف موجود ضمن حجوزاتك ✓ — عدّل الكمية من صفحة حجوزاتي');
   return false;
  }else{
   const hasPrice=o.price!==null&&o.price!==undefined&&String(o.price).trim()!==''&&Number.isFinite(Number(o.price));
@@ -829,7 +829,7 @@ function addOfferingToCart(p,o,promo){
 function addProviderRequestToCart(p){
  const key=`p-${p.id}-${currentService.id}`;
  if(cart.some(x=>x.key===key)){
-  showCartNotice('هذا الطلب موجود بالسلة ✓');
+  showCartNotice('هذا الطلب موجود ضمن حجوزاتك ✓');
   return false;
  }
  cart.push({
@@ -860,7 +860,7 @@ function renderCart(){
  list.innerHTML='';
 
  if(!cart.length){
-  list.innerHTML='<div class="empty">السلة فارغة. ارجع واختر صنفاً أو مقدم خدمة.</div>';
+  list.innerHTML='<div class="empty">لا توجد حجوزات مختارة. ارجع واختر صنفاً أو مقدم خدمة.</div>';
   return;
  }
 
