@@ -146,6 +146,12 @@ function hostedReviewMediaUrl(path){
 <div id="catalog-results" class="list"></div>
 </section>
 
+<section class="r11-ads" aria-labelledby="r11-ads-heading">
+<h2 id="r11-ads-heading">عروض وإعلانات</h2>
+<div id="r11-ad-track" class="r11-ad-track" hidden></div>
+<p id="r11-ad-status" class="muted" role="status">جارٍ تحميل العروض…</p>
+<a id="r11-ad-contact" class="r11-ad-contact" target="_blank" rel="noopener noreferrer">أعلن معنا عن عروضك</a>
+</section>
 <h2 class="heading">أقسامنا</h2>
 <div class="service-grid" id="category-grid"><div class="empty">عم نحمّل الأقسام…</div></div>
 <div class="panel"><h3>هل تقدم خدمات للمناسبات؟</h3><p class="muted">انضم إلى شبكة مقدمي الخدمات في كملت جمعتنا. نراجع طلبك ونتواصل معك لتحديد موعد مقابلة.</p><button class="primary-btn" onclick="openJoin()">قدّم طلب انضمام</button></div>
@@ -394,7 +400,36 @@ async function loadLocationData(){
  if(!governorates.length)throw new Error('لا توجد محافظات ضمن نطاق الإطلاق الحالي');
 }
 
+let officeAdTimer;
+async function loadOfficeAds(){
+ const track=$('r11-ad-track'),status=$('r11-ad-status'),contact=$('r11-ad-contact');
+ contact.href='https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent('أرغب بالتواصل مع مكتب كملت جمعتنا للإعلان عن عروضي.');
+ clearTimeout(officeAdTimer);
+ track.replaceChildren();track.hidden=true;
+ try{
+  const {data,error}=await db.from('office_ads').select('id,title,image_path,description,starts_at,ends_at').order('sort_order').order('id');
+  if(error)throw error;
+  const now=Date.now();let next=60000;
+  for(const ad of data||[]){
+   const start=Date.parse(ad.starts_at),end=Date.parse(ad.ends_at);
+   if(!Number.isFinite(start)||!Number.isFinite(end)||start>now||end<=now)continue;
+   let url;try{url=new URL(ad.image_path,location.href)}catch{continue}
+   if(url.protocol!=='https:'||url.username||url.password)continue;
+   // Only same-origin public assets; private provider media is never reused.
+   if(url.origin!==location.origin)continue;
+   const card=document.createElement('article');card.className='r11-ad-card';
+   const img=document.createElement('img');img.src=url.href;img.alt=ad.title;img.loading='lazy';img.onerror=()=>{card.remove();if(!track.children.length){track.hidden=true;status.hidden=false;status.textContent='لا توجد عروض متاحة حالياً.'}};
+   const title=document.createElement('h3');title.textContent=ad.title;
+   const desc=document.createElement('p');desc.textContent=ad.description||'';
+   card.append(img,title,desc);track.append(card);next=Math.min(next,end-now);
+  }
+  track.hidden=!track.children.length;status.hidden=!!track.children.length;
+  status.textContent='لا توجد عروض متاحة حالياً.';
+  officeAdTimer=setTimeout(loadOfficeAds,Math.max(100,next));
+ }catch(e){status.hidden=false;status.textContent='العروض غير متاحة حالياً.';console.warn('office ads unavailable',e);officeAdTimer=setTimeout(loadOfficeAds,60000)}
+}
 async function loadHome(){
+ void loadOfficeAds();
  try{await loadLocationData()}
  catch(e){console.error('تعذر تحميل المحافظات',e);showStatus('booking-status','تعذر تحميل قائمة المحافظات. حاول تحديث الصفحة.','error')}
  try{
