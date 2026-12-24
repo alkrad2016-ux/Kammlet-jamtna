@@ -125,12 +125,12 @@ function hostedReviewMediaUrl(path){
 <div class="header-actions">
 <a class="header-btn" href="provider.html" style="text-decoration:none;display:inline-block">دخول مقدم الخدمة</a>
 <button class="header-btn" type="button" onclick="openJoin()">انضم كمقدم خدمة</button>
-<button class="header-btn primary" type="button" onclick="openCart()">🛒 سلة حجوزاتي <span id="header-count">0</span></button>
+<button class="header-btn primary" type="button" onclick="openCart()">حجوزاتي <span id="header-count">0</span></button>
 </div>
 </header>
 <main>
 <section class="page active" id="home-page">
-<div class="intro"><h2>خلّي مناسبتك علينا</h2><p>اختار القسم، واستكشف الخدمات ومقدميها، واجمع اختياراتك بسلة واحدة.</p></div>
+<div class="intro"><h2>خلّي مناسبتك علينا</h2><p>اختار القسم، واستكشف الخدمات ومقدميها، واختر الخدمات المناسبة لحجزك.</p></div>
 
 <section class="panel" aria-labelledby="catalog-search-heading">
 <h2 id="catalog-search-heading" style="margin:0 0 10px;font-size:20px">دور على خدمة لمناسبتك</h2>
@@ -400,7 +400,7 @@ async function loadHome(){
  try{
   const {data,error}=await db.from('categories').select('id,name,image_url,is_available').order('id');
   if(error)throw error;
-  categories=data?.length?data.filter(c=>c.is_available!==false):fallbackCategories;
+  categories=(data||[]).filter(c=>c.is_available!==false);
  }catch(e){console.warn(e);categories=fallbackCategories}
  renderCategories();
  renderJoinCategories();
