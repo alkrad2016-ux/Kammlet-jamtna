@@ -1,9 +1,9 @@
 /* R11 isolated stylesheet; integrate after original assets are uploaded. */
-#category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-#category-grid .category-card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;overflow:hidden;min-height:145px;padding:12px;border:1px solid #d4af37;border-radius:16px;background:#14213d;color:#fff;text-align:right;isolation:isolate}
+#category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#category-grid .category-card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;overflow:hidden;min-height:130px;padding:8px;border:1px solid #d4af37;border-radius:16px;background:#14213d;color:#fff;text-align:right;isolation:isolate}
 #category-grid .category-card .category-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 #category-grid .category-card:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 25%,rgba(20,33,61,.94));z-index:-1}
-#category-grid .category-card strong{font-size:16px;color:#fff;line-height:1.4}
+#category-grid .category-card strong{font-size:clamp(12px,3.5vw,16px);color:#fff;line-height:1.4}
 #category-grid .category-card small{color:#f7f5f0}
 #category-grid .category-card:focus-visible,.r11-ad-contact:focus-visible{outline:3px solid #d4af37;outline-offset:3px}
 .r11-ads{margin:16px 0;padding:14px;border:1px solid #e5dac2;border-radius:16px;background:#f7f5f0;color:#14213d;direction:rtl}
@@ -16,3 +16,7 @@
 
 /* Keep unpublished or unavailable office ads hidden despite flex layout. */
 .r11-ads[hidden],.r11-ad-track[hidden],.r11-ad-card[hidden],.r11-ad-contact[hidden]{display:none!important;}
+
+@media(max-width:340px){#category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#category-grid .category-card strong{overflow-wrap:anywhere}
+#category-grid .category-card .ico{color:#d4af37;font-size:24px}
