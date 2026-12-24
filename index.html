@@ -535,7 +535,7 @@ async function openService(s){
   if(!providers.length){list.innerHTML='<div class="empty">لا يوجد مقدمو خدمة منشورون ضمن المحافظة المختارة حالياً.</div>';return;}
   for(const p of providers){
    const card=document.createElement('article');
-   card.className='provider-card';
+   card.className='provider-card r11-provider-row';
    card.innerHTML=`<div class="provider-image"><div class="placeholder">📷</div></div><strong></strong><div class="meta address"></div><p class="muted description"></p><div class="view-label">عرض الأصناف والصور والتفاصيل ←</div>`;
    card.querySelector('strong').textContent=p.name;
    card.querySelector('.address').textContent='📍 '+(p.address||'المكان غير محدد');
@@ -1088,8 +1088,8 @@ function renderCatalogResults(){
   host.append(box);return;
  }
  for(const row of matches.slice(0,catalogSearch.limit)){
-  const {p,s,offerings}=row,card=document.createElement('article');card.className='provider-card';
-  const image=document.createElement('div');const name=document.createElement('h3');name.style.margin='0';name.textContent=p.name;
+  const {p,s,offerings}=row,card=document.createElement('article');card.className='provider-card r11-provider-row';
+  const image=document.createElement('div');image.className='provider-image';image.innerHTML='<div class="placeholder">📷</div>';const name=document.createElement('h3');name.style.margin='0';name.textContent=p.name;
   const location=document.createElement('p');location.className='muted';location.textContent='📍 '+row.region.name_ar+(row.city?' — '+row.city:' — المدينة غير محددة');
   const service=document.createElement('strong');service.textContent=s.name;
   const packages=document.createElement('p');packages.className='muted';packages.textContent=offerings.length?'الباقات: '+offerings.map(o=>o.name+' ('+(o.price==null?'السعر عند التواصل':money(o.price,o.currency))+')').join('، '):'السعر والتفاصيل حسب الاتفاق';
@@ -1103,7 +1103,7 @@ function renderCatalogResults(){
   getMedia('provider_media','provider_id',p.id).then(media=>{
    if(sequence!==catalogSearch.sequence)return;
    const cover=media.find(m=>m.is_cover&&m.media_type==='image')||media.find(m=>m.media_type==='image');
-   if(cover){const img=document.createElement('img');img.className='provider-cover';img.loading='lazy';img.src=cover.url;img.alt=p.name;image.append(img)}
+   if(cover){const img=document.createElement('img');img.className='provider-cover';img.loading='lazy';img.src=cover.url;img.alt=p.name;image.replaceChildren(img)}
   }).catch(()=>{});
  }
  if(matches.length>catalogSearch.limit){const more=document.createElement('button');more.type='button';more.className='small-btn';more.textContent='عرض المزيد';more.onclick=()=>{catalogSearch.limit+=12;renderCatalogResults()};host.append(more)}
