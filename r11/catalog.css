@@ -112,3 +112,10 @@ body>nav[aria-label]{padding:6px!important;font-size:11px!important}
 #providers-page>.heading{background:#14213d;color:white;padding:12px;border-radius:12px;border-bottom:2px solid #d4af37;margin:0 0 8px}
 #providers-page>.panel{padding:8px;margin:0 0 8px}
 #providers-page>.panel select{padding:7px}
+
+.r11-bottom-nav{position:fixed;z-index:50;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#f7f5f0;border-top:1px solid #d4af37;padding:5px 4px calc(5px + env(safe-area-inset-bottom));box-shadow:0 -3px 14px #14213d15}
+.r11-bottom-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:46px;background:none;border:0;color:#14213d;font-size:11px;font-weight:bold}
+.r11-bottom-nav svg{width:23px;height:23px}
+.r11-bottom-nav button:focus-visible{outline:2px solid #d4af37}
+body:has(#home-page.active) .r11-bottom-nav button:first-child,body:has(#join-page.active) .r11-bottom-nav button:last-child{color:#806313}
+body{padding-bottom:calc(65px + env(safe-area-inset-bottom))}
