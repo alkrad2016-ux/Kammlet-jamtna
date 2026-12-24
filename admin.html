@@ -231,12 +231,16 @@ async function grantFreeSubscription(account,button){
   if(!account?.user_id)return toast('معرّف الحساب غير موجود','error');
   if(account.approval_status!=='approved')return toast('لا يمكن تفعيل الاشتراك قبل اعتماد الحساب','error');
   if(monthlySetting?.enabled===false)return toast('الاشتراكات متوقفة حالياً من إعدادات المنصة','error');
-  if(!confirm(`تفعيل اشتراك مجاني لمدة 30 يوماً للحساب ${account.display_name||account.user_id}؟ لن يتم تسجيل أي دفعة.`))return;
+  const raw=prompt('مدة التجربة المجانية بالأيام (1–365)','30');
+  if(raw===null)return;
+  const duration=Number(raw);
+  if(!Number.isInteger(duration)||duration<1||duration>365)return toast('حدد مدة صحيحة بين يوم و365 يوماً','error');
+  if(!confirm(`تفعيل اشتراك مجاني لمدة ${duration} يوماً للحساب ${account.display_name||account.user_id}؟ لن يتم تسجيل أي دفعة.`))return;
   const oldText=button.textContent;
   button.disabled=true;
   button.textContent='جارٍ التفعيل…';
   try{
-    const {data,error}=await db.rpc('admin_grant_free_subscription',{p_provider_id:account.user_id,p_duration_days:30});
+    const {data,error}=await db.rpc('admin_grant_free_subscription',{p_provider_id:account.user_id,p_duration_days:duration});
     if(error)throw error;
     if(!data?.success)throw new Error(data?.error||'تعذر تفعيل الاشتراك المجاني');
     await loadSubscriptions();
@@ -244,7 +248,7 @@ async function grantFreeSubscription(account,button){
     await loadAccounts();
     $('m-active-subs').textContent=subscriptions.filter(x=>x.status==='active'&&x.ends_at&&new Date(x.ends_at)>new Date()).length;
     const end=data.ends_at?new Date(data.ends_at).toLocaleDateString('ar-SY'):'';
-    toast(`تم تفعيل الاشتراك المجاني لمدة 30 يوماً${end?'، وينتهي في '+end:''}`);
+    toast(`تم تفعيل الاشتراك المجاني لمدة ${duration} يوماً${end?'، وينتهي في '+end:''}`);
   }catch(e){
     toast(e.message||'تعذر تفعيل الاشتراك','error');
     try{await logEvent('subscriptions','error',e.message||'free subscription grant failed')}catch(_){}
