@@ -497,7 +497,11 @@ function catalogServiceImage(categoryId,name){
 }
 async function openCategory(c){
  currentCategory=c;
- $('services-heading').textContent=`${design(c.id).icon} ${c.name}`;
+ const heading=$('services-heading');
+ heading.textContent=c.name;
+ const coverKey=({1:'weddings',2:'venues',3:'music',4:'hospitality',5:'photography',6:'decor'}[c.id]||({'تجهيز العرائس والتجميل':'bridal','سيارات وباصات للأفراح':'transport'}[c.name]));
+ heading.classList.add('r11-inner-hero');
+ heading.style.backgroundImage=coverKey?'linear-gradient(90deg,#14213d44,#14213df0),url("assets/r11/'+coverKey+'.webp")':'none';
  showPage('services-page');
  const list=$('services-list');
  list.innerHTML='<div class="empty">عم نحمّل الخدمات…</div>';
