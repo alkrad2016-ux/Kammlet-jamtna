@@ -522,7 +522,8 @@ async function openCategory(c){
    let publicImage=null;try{if(s.image_url){const u=new URL(s.image_url,location.href);if(u.protocol==='https:'&&u.origin===location.origin&&!u.username&&!u.password)publicImage=u.href;}}catch{}
    const fallbackImage=catalogServiceImage(c.id,s.name)||('assets/r11/'+({1:'weddings',2:'venues',3:'music',4:'hospitality',5:'photography',6:'decor',7:'bridal',8:'transport'}[Number(c.id)]||'weddings')+'.webp');
    const defaultServiceImage=()=>{if(fallbackImage)setServiceImage(fallbackImage,()=>{icon.textContent=design(c.id).icon});else icon.textContent=design(c.id).icon;};
-   if(publicImage)setServiceImage(publicImage,existingMedia);else await existingMedia();
+   defaultServiceImage();
+   if(publicImage)setServiceImage(publicImage,existingMedia);else void existingMedia();
    b.onclick=()=>openService(s);
    list.append(b);
   }
