@@ -746,8 +746,7 @@ function showCartNotice(message='تمت الإضافة للسلة ✓'){
   notice=document.createElement('div');notice.id='cart-notice';
   notice.style.cssText='position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);left:12px;right:12px;max-width:520px;margin:auto;z-index:10000;display:flex;align-items:center;gap:12px;padding:14px 16px;background:#14213d;color:white;border:2px solid #d4af37;border-radius:12px;box-shadow:0 5px 24px #0004';
   const text=document.createElement('span');text.id='cart-notice-text';text.setAttribute('role','status');text.setAttribute('aria-live','polite');text.setAttribute('aria-atomic','true');text.style.flex='1';
-  const view=document.createElement('button');view.type='button';view.className='gold-btn';view.textContent='عرض السلة';view.onclick=()=>{clearTimeout(cartNoticeTimer);notice.hidden=true;notice.style.display='none';openCart();};
-  notice.append(text,view);document.body.append(notice);
+  notice.append(text);document.body.append(notice);
  }
  document.getElementById('cart-notice-text').textContent=message;
  notice.hidden=false;notice.style.display='flex';clearTimeout(cartNoticeTimer);
