@@ -36,7 +36,9 @@ BEGIN
  r:=public.admin_manage_free_trial(trial_id,'end',NULL);
  IF NOT EXISTS(SELECT 1 FROM public.provider_subscriptions WHERE id=trial_id AND status='expired') THEN RAISE EXCEPTION 'Trial did not end'; END IF;
  IF NOT EXISTS(SELECT 1 FROM public.provider_subscriptions WHERE id=paid_id AND starts_at=paid_start AND ends_at=paid_end AND status='active') THEN RAISE EXCEPTION 'Paid dates modified'; END IF;
- IF EXISTS(SELECT 1 FROM public.service_providers WHERE owner_user_id=a AND is_active) THEN RAISE EXCEPTION 'Expired trial still published'; END IF;
+ IF NOT EXISTS(SELECT 1 FROM public.service_providers WHERE owner_user_id=a AND is_active) THEN RAISE EXCEPTION 'Future paid publication intent lost'; END IF;
+ PERFORM public.admin_run_subscription_expiry();
+ IF NOT EXISTS(SELECT 1 FROM public.service_providers WHERE owner_user_id=a AND is_active) THEN RAISE EXCEPTION 'Expiry job lost scheduled paid publication intent'; END IF;
  IF NOT EXISTS(SELECT 1 FROM public.provider_profiles WHERE user_id=a AND portal_enabled AND approval_status='approved') THEN RAISE EXCEPTION 'Provider portal was disabled'; END IF;
  IF (SELECT count(*) FROM public.admin_system_logs WHERE area='subscriptions' AND details->>'subscription_id'=trial_id::text)<>2 THEN RAISE EXCEPTION 'Trial audit entries missing'; END IF;
  -- B receives a short subscription and no access to A's payment.
@@ -62,6 +64,14 @@ DO $test$ BEGIN
  IF (SELECT count(*) FROM public.office_ads)<>1 THEN RAISE EXCEPTION 'Public ad visibility wrong'; END IF;
  IF EXISTS(SELECT 1 FROM public.service_providers WHERE name='Fixture Provider A') THEN RAISE EXCEPTION 'Expired provider visible publicly'; END IF;
  IF has_function_privilege('anon','public.admin_manage_free_trial(bigint,text,integer)','EXECUTE') THEN RAISE EXCEPTION 'Anonymous trial RPC accessible'; END IF;
+END; $test$;
+RESET ROLE;
+-- Simulate time reaching the scheduled paid window using synthetic dates only.
+UPDATE public.provider_subscriptions SET starts_at=now()-interval '1 minute',ends_at=now()+interval '45 days' WHERE provider_id='00000000-0000-4000-8000-000000000012' AND status='active';
+SET LOCAL ROLE anon;
+SELECT set_config('request.jwt.claims','{"role":"anon"}',true);
+DO $test$ BEGIN
+ IF NOT EXISTS(SELECT 1 FROM public.service_providers WHERE name='Fixture Provider A') THEN RAISE EXCEPTION 'Scheduled paid provider did not reappear'; END IF;
 END; $test$;
 RESET ROLE;
 ROLLBACK;

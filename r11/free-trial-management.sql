@@ -15,6 +15,7 @@ DECLARE
   v_end timestamptz;
   v_publish_enabled boolean := false;
   v_has_current_subscription boolean := false;
+  v_has_future_subscription boolean := false;
 BEGIN
   IF auth.uid() IS NULL OR (SELECT auth.jwt() -> 'app_metadata' ->> 'role') IS DISTINCT FROM 'admin' THEN
     RAISE EXCEPTION 'صلاحية الإدارة مطلوبة';
@@ -51,8 +52,9 @@ BEGIN
       AND ps.starts_at IS NOT NULL AND ps.starts_at<=now()
       AND ps.ends_at IS NOT NULL AND ps.ends_at>now()
   ) INTO v_has_current_subscription;
+  SELECT EXISTS(SELECT 1 FROM public.provider_subscriptions ps WHERE ps.provider_id=v_payment.provider_id AND ps.status='active' AND ps.starts_at>now() AND ps.ends_at>ps.starts_at) INTO v_has_future_subscription;
   UPDATE public.service_providers sp SET is_active=false WHERE sp.owner_user_id=v_payment.provider_id;
-  IF v_publish_enabled AND v_has_current_subscription THEN
+  IF v_publish_enabled AND (v_has_current_subscription OR v_has_future_subscription) THEN
     UPDATE public.service_providers sp SET is_active=true
     WHERE sp.owner_user_id=v_payment.provider_id AND sp.approval_status='approved'
       AND EXISTS(SELECT 1 FROM public.provider_profiles pp WHERE pp.user_id=sp.owner_user_id AND pp.approval_status='approved' AND pp.portal_enabled=true)
@@ -116,9 +118,9 @@ BEGIN
       v_new_end:=v_now;
       UPDATE public.provider_subscriptions SET status='expired',ends_at=v_new_end WHERE id=p_subscription_id;
     END IF;
-    -- Only hide this provider when no other current subscription remains.
+    -- Keep existing publication intent for a future paid period. Public RLS still hides the gap.
     IF NOT EXISTS (SELECT 1 FROM public.provider_subscriptions WHERE provider_id=v_provider AND status='active'
-      AND starts_at<=v_now AND ends_at>v_now) THEN
+      AND starts_at IS NOT NULL AND ends_at>v_now AND ends_at>starts_at) THEN
       UPDATE public.service_providers SET is_active=false WHERE owner_user_id=v_provider;
     END IF;
   END IF;
@@ -131,4 +133,59 @@ END;
 $function$;
 REVOKE ALL ON FUNCTION public.admin_manage_free_trial(bigint,text,integer) FROM PUBLIC,anon;
 GRANT EXECUTE ON FUNCTION public.admin_manage_free_trial(bigint,text,integer) TO authenticated;
+-- Keep publication intent for a scheduled period; the existing public RLS enforces current timestamps.
+CREATE OR REPLACE FUNCTION public._expire_provider_subscriptions()
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SET search_path TO ''
+AS $function$
+declare
+  v_expired integer:=0;
+  v_profiles integer:=0;
+  v_providers integer:=0;
+begin
+  if current_user not in ('postgres','supabase_admin')
+     and (
+       auth.uid() is null
+       or (select auth.jwt()->'app_metadata'->>'role') is distinct from 'admin'
+     ) then
+    raise exception 'صلاحية الإدارة مطلوبة';
+  end if;
+
+  update public.provider_subscriptions
+  set status='expired'
+  where status='active'
+    and ends_at is not null
+    and ends_at<=now();
+  get diagnostics v_expired=row_count;
+
+  -- Keep portal access for approved accounts; subscription expiry only hides public listings.
+  update public.provider_profiles pp
+  set is_active=true
+  where pp.portal_enabled=true
+    and pp.approval_status='approved'
+    and pp.is_active=false;
+  get diagnostics v_profiles=row_count;
+
+  update public.service_providers sp
+  set is_active=false
+  where sp.is_active=true
+    and sp.owner_user_id is not null
+    and not exists(
+      select 1 from public.provider_subscriptions ps
+      where ps.provider_id=sp.owner_user_id
+        and ps.status='active'
+        and ps.starts_at is not null
+        and ps.ends_at is not null and ps.ends_at>now() and ps.ends_at>ps.starts_at
+    );
+  get diagnostics v_providers=row_count;
+
+  return jsonb_build_object(
+    'expired_subscriptions',v_expired,
+    'portal_profiles_kept',v_profiles,
+    'hidden_provider_listings',v_providers,
+    'checked_at',now()
+  );
+end;
+$function$;
 COMMIT;
