@@ -1,0 +1,114 @@
+[
+  {
+    "id": 1,
+    "country_code": "SY",
+    "parent_id": null,
+    "name_ar": "محافظة دمشق",
+    "region_type": "governorate",
+    "is_enabled": true
+  },
+  {
+    "id": 2,
+    "country_code": "SY",
+    "parent_id": null,
+    "name_ar": "محافظة ريف دمشق",
+    "region_type": "governorate",
+    "is_enabled": true
+  },
+  {
+    "id": 3,
+    "country_code": "SY",
+    "parent_id": null,
+    "name_ar": "محافظة القنيطرة",
+    "region_type": "governorate",
+    "is_enabled": true
+  },
+  {
+    "id": 4,
+    "country_code": "SY",
+    "parent_id": null,
+    "name_ar": "محافظة درعا",
+    "region_type": "governorate",
+    "is_enabled": true
+  },
+  {
+    "id": 5,
+    "country_code": "SY",
+    "parent_id": null,
+    "name_ar": "محافظة السويداء",
+    "region_type": "governorate",
+    "is_enabled": true
+  },
+  {
+    "id": 6,
+    "country_code": "SY",
+    "parent_id": null,
+    "name_ar": "محافظة حمص",
+    "region_type": "governorate",
+    "is_enabled": true
+  },
+  {
+    "id": 7,
+    "country_code": "SY",
+    "parent_id": null,
+    "name_ar": "محافظة حماة",
+    "region_type": "governorate",
+    "is_enabled": true
+  },
+  {
+    "id": 8,
+    "country_code": "SY",
+    "parent_id": null,
+    "name_ar": "محافظة طرطوس",
+    "region_type": "governorate",
+    "is_enabled": true
+  },
+  {
+    "id": 9,
+    "country_code": "SY",
+    "parent_id": null,
+    "name_ar": "محافظة اللاذقية",
+    "region_type": "governorate",
+    "is_enabled": true
+  },
+  {
+    "id": 10,
+    "country_code": "SY",
+    "parent_id": null,
+    "name_ar": "محافظة إدلب",
+    "region_type": "governorate",
+    "is_enabled": true
+  },
+  {
+    "id": 11,
+    "country_code": "SY",
+    "parent_id": null,
+    "name_ar": "محافظة حلب",
+    "region_type": "governorate",
+    "is_enabled": true
+  },
+  {
+    "id": 12,
+    "country_code": "SY",
+    "parent_id": null,
+    "name_ar": "محافظة الرقة",
+    "region_type": "governorate",
+    "is_enabled": true
+  },
+  {
+    "id": 13,
+    "country_code": "SY",
+    "parent_id": null,
+    "name_ar": "محافظة دير الزور",
+    "region_type": "governorate",
+    "is_enabled": true
+  },
+  {
+    "id": 14,
+    "country_code": "SY",
+    "parent_id": null,
+    "name_ar": "محافظة الحسكة",
+    "region_type": "governorate",
+    "is_enabled": true
+  }
+]
