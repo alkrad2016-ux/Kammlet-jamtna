@@ -13,3 +13,6 @@
 .r11-ad-card h3,.r11-ad-card p{margin:10px}
 .r11-ad-contact{display:block;text-align:center;padding:12px;margin-top:12px;background:#14213d;color:#fff;border-radius:10px;text-decoration:none}
 @media(min-width:760px){#category-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* Keep unpublished or unavailable office ads hidden despite flex layout. */
+.r11-ads[hidden],.r11-ad-track[hidden],.r11-ad-card[hidden],.r11-ad-contact[hidden]{display:none!important;}
