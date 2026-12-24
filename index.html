@@ -433,7 +433,8 @@ async function loadHome(){
  try{await loadLocationData()}
  catch(e){console.error('تعذر تحميل المحافظات',e);showStatus('booking-status','تعذر تحميل قائمة المحافظات. حاول تحديث الصفحة.','error')}
  try{
-  const {data,error}=await db.from('categories').select('id,name,image_url,is_available').order('id');
+  let {data,error}=await db.from('categories').select('id,name,image_url,is_available,sort_order').order('sort_order').order('id');
+  if(error?.code==='42703')({data,error}=await db.from('categories').select('id,name,image_url,is_available').order('id'));
   if(error)throw error;
   categories=(data||[]).filter(c=>c.is_available!==false);
  }catch(e){console.warn(e);categories=fallbackCategories}
