@@ -186,3 +186,13 @@ main{padding:5px 6px 12px}
 #provider-detail .product-card summary{font-size:12px}
 #provider-detail .product-card .gold-btn{font-size:13px;padding:8px 12px;min-height:40px}
 #catalog-search-form select{text-overflow:ellipsis}
+
+/* R11.3 booking readability, no changes to booking operations. */
+#cart-list .cart-item{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:start;gap:8px;padding:10px 0}
+#cart-list .cart-item .grow{min-width:0;display:flex;flex-direction:column;gap:5px;overflow-wrap:anywhere;line-height:1.5}
+#cart-list .cart-item .grow small{display:block;font-size:12px;line-height:1.5}
+#cart-list .qty{gap:4px;align-items:center}
+#cart-list .qty button{min-width:32px;min-height:36px}
+#cart-list .remove{min-height:36px}
+#cart-notice{font-size:13px;line-height:1.5}
+@media(max-width:420px){#cart-list .cart-item{grid-template-columns:minmax(0,1fr) auto}#cart-list .cart-item .grow{grid-column:1/-1}#cart-list .qty{justify-self:start}#cart-list .remove{justify-self:end}}
